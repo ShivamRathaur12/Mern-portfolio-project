@@ -1,0 +1,20 @@
+{
+  "files": {
+    "main.css": "/static/css/main.da7ba35c.css",
+    "main.js": "/static/js/main.319c159c.js",
+    "static/js/453.1a6e6ba9.chunk.js": "/static/js/453.1a6e6ba9.chunk.js",
+    "static/media/shivam1.png": "/static/media/shivam1.5bf27a5f9ce1aeacbe0c.png",
+    "static/media/shivam.png": "/static/media/shivam.edc6e34c9c22584e7425.png",
+    "static/media/Shivam Rathaur resume.pdf": "/static/media/Shivam Rathaur resume.2f1fbb8f26f283b854da.pdf",
+    "static/media/contactimg.png": "/static/media/contactimg.76a1e341b8f61136be84.png",
+    "static/media/project.avif": "/static/media/project.45592fca7ac6e8fd1c7d.avif",
+    "index.html": "/index.html",
+    "main.da7ba35c.css.map": "/static/css/main.da7ba35c.css.map",
+    "main.319c159c.js.map": "/static/js/main.319c159c.js.map",
+    "453.1a6e6ba9.chunk.js.map": "/static/js/453.1a6e6ba9.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.da7ba35c.css",
+    "static/js/main.319c159c.js"
+  ]
+}

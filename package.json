@@ -1,0 +1,21 @@
+{
+  "name": "mern-portfolio",
+  "version": "1.0.0",
+  "description": "portfolio",
+  "license": "ISC",
+  "author": "Shivam Rathaur",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "axios": "^1.22.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "nodemailer": "^10.6.7",
+    "nodemailer-sendgrid-transport": "^0.2.0",
+    "react-toastify": "^11.2.0"
+  }
+}
