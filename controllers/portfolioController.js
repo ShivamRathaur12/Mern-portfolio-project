@@ -1,50 +1,47 @@
-const nodemailer = require('nodemailer')
-const sendGridTransport = require('nodemailer-sendgrid-transport')
+const sgMail = require('@sendgrid/mail');
 
-//transport
-const transporter = nodemailer.createTransport(
-    sendGridTransport({
-        auth: {
-            api_key: process.env.API_SENDGRID,
-        },
-    })
-)
-
-const sendEmailController = (req, res) => {
+const sendEmailController = async (req, res) => {
     try {
-        const { name, email, msg } = req.body
-        //validation
+        const { name, email, msg } = req.body;
+
         if (!name || !email || !msg) {
-            return res.send({
+            return res.status(400).send({
                 success: false,
                 message: 'Please Provide All Fields'
-            })
+            });
         }
-        //Email matter
-        transporter.sendMail({
+
+        sgMail.setApiKey(process.env.API_SENDGRID);
+
+        await sgMail.send({
             to: 'thakurboyshivam144@gmail.com',
             from: 'thakurboyshivam144@gmail.com',
-            subject: 'Regarding mern-portfolio App',
+            replyTo: email,
+            subject: 'Regarding MERN Portfolio App',
             html: `
-            <h5>Detail Information</h5>
-            <ul>
-            <li><p>Name: ${name}</p></li>
-            <li><p>Email: ${email}</p></li>
-            <li><p>Message: ${msg}</p></li>
-            </ul>`
-        })
+                <h3>Detail Information</h3>
+                <p>Name: ${name}</p>
+                <p>Email: ${email}</p>
+                <p>Message: ${msg}</p>
+            `
+        });
+
         return res.status(200).send({
             success: true,
-            message: 'Your message send Successfully',
-        })
+            message: 'Your message sent successfully'
+        });
+
     } catch (error) {
-        console.log(error);
+        console.log(
+            'SendGrid Error:',
+            error.response?.body || error.message
+        );
+
         return res.status(500).send({
             success: false,
-            message: 'send Email API error',
-            error
+            message: 'Email sending failed'
         });
     }
-}
+};
 
 module.exports = { sendEmailController };
